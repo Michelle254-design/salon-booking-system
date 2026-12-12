@@ -332,6 +332,32 @@ async function initialiseAdminPage(){
     }
   });
 
+$("#forgotPassword").addEventListener("click", async () => {
+  const email = $("#adminEmail").value.trim();
+
+  if (!email) {
+    notice($("#loginNotice"), "Please enter your admin email first.", "bad");
+    $("#adminEmail").focus();
+    return;
+  }
+
+  try {
+    const result = await authClient.requestPasswordReset({
+      email: email,
+      redirectTo: "https://michelle254-design.github.io/salon-booking-system/reset-password.html"
+    });
+
+    if (result.error) {
+      notice($("#loginNotice"), result.error.message, "bad");
+      return;
+    }
+
+    notice($("#loginNotice"), "Check your email for password reset instructions.", "ok");
+  } catch (error) {
+    notice($("#loginNotice"), error.message, "bad");
+  }
+});
+
   $("#logout").addEventListener("click",async () => {
     await authClient.signOut();
     adminBookings = [];
