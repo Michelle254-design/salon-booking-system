@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Book salon and barber appointments online with Velvet & Blade.">
+<title>Velvet & Blade | Book an Appointment</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="shell nav">
+  <a class="brand" href="index.html"><span class="mark">✦</span> VELVET <span style="color:var(--gold)">&</span> BLADE</a>
+  <nav class="navlinks"><a href="#services">Services</a><a href="#booking">Book</a><a class="btn primary" href="login.html">Admin login</a><a class="btn primary" href="#booking">Reserve a time ↗</a></nav>
+</div></header>
+<main class="shell">
+<section class="hero"><div class="eyebrow">✦ &nbsp; YOUR TIME. YOUR STYLE.</div><h1>A little time for <em>yourself.</em></h1><p>A considered cut. A little reset. Choose your service, reserve a time, and let our team take care of the details.</p><div class="actions"><a class="btn primary" style="background:#e5cfaa;color:#172b27" href="#booking">Book an appointment ↗</a><a class="btn soft" href="#services">Explore services</a></div></section>
+<div class="stats"><div class="stat"><b>Easy booking</b><span>Reserve in a few steps</span></div><div class="stat"><b>Made for you</b><span>Choose your preferred stylist</span></div><div class="stat"><b>Less waiting</b><span>Pick a time that works</span></div></div>
+<section id="services"><div class="heading"><div><div class="kicker">Our menu</div><h2>Find your next look.</h2></div><p>Thoughtful service, skilled hands, and a little extra confidence.</p></div><div class="services" id="serviceCards"></div></section>
+<section id="booking"><div class="heading"><div><div class="kicker">Reserve your spot</div><h2>Book an appointment.</h2></div><p>Choose your service, then select a date and available time.</p></div>
+<div class="layout"><div class="panel"><h3>Your appointment</h3><p class="muted">Fields marked * are required.</p>
+<form id="bookingForm"><div class="formgrid">
+<div class="field full"><label for="name">Full name *</label><input id="name" required maxlength="80" autocomplete="name" placeholder="Your full name"></div>
+<div class="field"><label for="phone">Phone number *</label><input id="phone" required maxlength="25" autocomplete="tel" placeholder="07xx xxx xxx"></div>
+<div class="field"><label for="email">Email (optional)</label><input id="email" type="email" maxlength="100" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field full"><label for="service">Service *</label><select id="service" required></select></div>
+<div class="field"><label for="stylist">Preferred stylist *</label><select id="stylist" required><option>No preference</option><option>Alex</option><option>Jordan</option><option>Sam</option></select></div>
+<div class="field"><label for="date">Date *</label><input id="date" type="date" required></div>
+<div class="field full"><label for="time">Available time *</label><select id="time" required disabled><option>Choose a date first</option></select><span class="hint">Appointment times are shown in the salon's local time.</span></div>
+<div class="field full"><label for="notes">Notes (optional)</label><textarea id="notes" rows="3" maxlength="300" placeholder="Any special requests?"></textarea></div>
+</div><button class="btn primary submit" type="submit">Confirm booking ↗</button><div id="formNotice" class="notice" role="status" aria-live="polite"></div></form></div>
+<aside class="panel"><h3>Your visit, at a glance</h3><p class="muted">A comfortable booking experience.</p><div class="summary"><div class="summarytop"><div><h4 id="summaryName">Choose your service</h4><p id="summaryDesc">Your selected service appears here.</p></div><div id="summaryPrice" class="summaryprice">—</div></div><div class="summaryline" id="summaryDuration">◷ &nbsp; Service duration appears here</div></div><p class="note">This app stores appointment details in your connected database. Please do not enter sensitive personal information in the notes field.</p><p id="connectionStatus" class="note">Checking database connection…</p></aside>
+</div></section>
+</main>
+<footer><div class="shell foot"><span>© <span id="year"></span> Velvet & Blade</span><span>Portfolio project · HTML, CSS, JavaScript & Supabase</span></div></footer>
+<script src="script.js"></script>
+</body></html>

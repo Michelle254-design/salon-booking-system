@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Velvet & Blade administrator sign in and booking dashboard.">
+<title>Admin | Velvet & Blade</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="shell nav">
+  <a class="brand" href="index.html"><span class="mark">✦</span> VELVET <span style="color:var(--gold)">&</span> BLADE</a>
+  <nav class="navlinks"><a href="index.html">Customer website</a></nav>
+</div></header>
+<main class="shell admin-page">
+<a class="back-link" href="index.html">← Back to the website</a>
+<div class="admin-title"><div class="kicker">Private management</div><h1>Booking dashboard.</h1><p>Administrator access only. Sign in with your Supabase admin account.</p></div>
+<div class="panel admin-card">
+<div id="loginPanel"><h3>Administrator sign in</h3><p class="muted">Use the admin email and password configured in Supabase.</p>
+<form id="loginForm"><div class="formgrid"><div class="field"><label for="adminEmail">Email</label><input id="adminEmail" type="email" required autocomplete="username"></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" required autocomplete="current-password"></div></div><button class="btn primary" style="margin-top:14px" type="submit">Sign in</button><div id="loginNotice" class="notice" role="status" aria-live="polite"></div></form></div>
+<div id="adminPanel" class="hidden"><div class="adminbar"><input id="searchBookings" type="search" placeholder="Search bookings…"><button id="refreshBookings" class="btn soft" type="button">Refresh</button><button id="exportCsv" class="btn soft" type="button">Export CSV ↓</button><button id="logout" class="btn danger" type="button">Sign out</button></div><div id="bookingList" class="bookinglist"></div><p class="note">Only authenticated accounts permitted by your Supabase database policies should be able to read or change bookings.</p></div>
+</div></main>
+<footer><div class="shell foot"><span>© <span id="year"></span> Velvet & Blade</span><span>Administrator area</span></div></footer>
+<script src="script.js"></script>
+</body></html>
